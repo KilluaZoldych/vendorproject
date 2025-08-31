@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: vendorproject
+    runtime: python
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py collectstatic --noinput
+      python manage.py migrate
+    startCommand: waitress-serve --port=$PORT mysite.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: mysite.settings
+      - key: SECRET_KEY
+        value: django-insecure-nkzj$4_9%#+!2@(h4acd$fpyncti^vq!s!!_=)+e9k_s+2ivc$

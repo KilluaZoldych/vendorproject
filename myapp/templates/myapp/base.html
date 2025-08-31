@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ✅ CSRF Token Initialization -->
+<form style="display:none;">
+  {% csrf_token %}
+</form>
+
+<!-- Navigation Bar -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a href="{% url 'index' %}" class="flex items-center space-x-2">
+          <img class="h-8 w-auto" src="https://cdn0.iconfinder.com/data/icons/free-social-media-set/24/appstore-512.png" alt="Logo">
+          <span class="text-xl font-bold">Vendor MarketPlace</span>
+        </a>
+      </div>
+
+      <!-- Hamburger (Mobile Only) -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex md:items-center md:space-x-4">
+        <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+        <a href="{% url 'orders' %}" class="nav-link">Orders</a>
+        <a href="{% url 'add_product' %}" class="nav-link">Create Products</a>
+        <a href="{% url 'sales' %}" class="nav-link">Sales</a>
+        <a href="{% url 'purchases' %}" class="nav-link">My Purchases</a>
+        <a href="#" class="nav-link">Contact</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}" class="block py-2 text-gray-700 hover:text-gray-900">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden px-4 pb-4">
+    <a href="{% url 'dashboard' %}" class="block py-2 text-gray-700 hover:text-gray-900">Dashboard</a>
+    <a href="{% url 'orders' %}" class="block py-2 text-gray-700 hover:text-gray-900">Orders</a>
+    <a href="{% url 'add_product' %}" class="block py-2 text-gray-700 hover:text-gray-900">Create Products</a>
+    <a href="{% url 'sales' %}" class="block py-2 text-gray-700 hover:text-gray-900">Sales</a>
+    <a href="{% url 'purchases' %}" class="block py-2 text-gray-700 hover:text-gray-900">My Purchases</a>
+    <a href="#" class="block py-2 text-gray-700 hover:text-gray-900">Contact</a>
+    {% if user.is_authenticated %}
+    <a href="#" class="block py-2 text-gray-700 hover:text-gray-900">Logout</a>
+    {% else %}
+    <a href="{% url 'login' %}" class="block py-2 text-gray-700 hover:text-gray-900">Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+
+    toggleBtn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  });
+</script>
+
+<!-- Main Content -->
+<main class="p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto">
+    {% block content %}
+    {% endblock %}
+  </div>
+</main>
+
+</body>
+</html>

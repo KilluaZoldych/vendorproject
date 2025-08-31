@@ -1,0 +1,106 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<style>
+    .success-container {
+        margin-top: 80px;
+        text-align: center;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .success-checkmark {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background-color: #28a745;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.6s ease-out;
+    }
+
+    .success-checkmark svg {
+        width: 60px;
+        height: 60px;
+        stroke: white;
+        stroke-width: 5;
+        fill: none;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: drawCheck 0.5s forwards 0.3s;
+    }
+
+    @keyframes drawCheck {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-group-centered {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn-custom {
+        width: 250px;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+    }
+
+    .btn-custom-success {
+        background-color: #28a745;
+        color: white;
+        border: none;
+    }
+
+    .btn-custom-success:hover {
+        background-color: #218838;
+        color: white;
+    }
+
+    .btn-custom-secondary {
+        background-color: white;
+        color: #6c757d;
+        border: 2px solid #6c757d;
+    }
+
+    .btn-custom-secondary:hover {
+        background-color: #6c757d;
+        color: white;
+    }
+</style>
+
+<div class="container success-container">
+    <div class="success-checkmark">
+        <svg viewBox="0 0 52 52">
+            <path d="M14 27 l10 10 l20 -20" />
+        </svg>
+    </div>
+
+    <h2>Success!</h2>
+    <p>The product <strong>"{{ product.name }}"</strong> has been updated successfully.</p>
+
+    <div class="btn-group-centered">
+        <a href="{% url 'product_detail' product.id %}" class="btn btn-custom btn-custom-success">View Product</a>
+        <a href="{% url 'index' %}" class="btn btn-custom btn-custom-secondary">Back to Products</a>
+    </div>
+</div>
+{% endblock %}

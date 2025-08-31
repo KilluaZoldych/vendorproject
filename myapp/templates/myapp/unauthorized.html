@@ -1,0 +1,17 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="min-h-[60vh] flex flex-col justify-center items-center text-center bg-white p-8 rounded-lg shadow-md mt-10">
+  <h1 class="text-4xl font-bold text-red-600 mb-4">401 - Unauthorized</h1>
+  <p class="text-gray-700 text-lg mb-6">
+    You must be logged in to view your purchase history.
+  </p>
+
+  <div class="flex flex-col sm:flex-row gap-4">
+
+    <a href="{% url 'index' %}" class="bg-gray-300 text-gray-800 px-6 py-2 rounded-md hover:bg-gray-400 transition">
+      ⬅️ Return Home
+    </a>
+  </div>
+</div>
+{% endblock %}
